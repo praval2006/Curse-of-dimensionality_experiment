@@ -20,12 +20,14 @@ def generate_dataset(data_seed=42, noise_seed=43):
 
     rng = np.random.default_rng(noise_seed)
 
+    #Adding noise
     noise = rng.normal(
         loc=0,
         scale=1,
         size=(2000, 995)
     )
 
+    #Joining the 2 matrices together
     X_full = np.hstack((X, noise))
 
     return X_full, y
