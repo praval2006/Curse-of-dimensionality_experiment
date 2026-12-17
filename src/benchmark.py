@@ -1,6 +1,8 @@
 from data_generator import generate_dataset
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+from models import get_models
+from sklearn.metrics import accuracy_score
 
 
 X_full, y = generate_dataset()
@@ -28,3 +30,19 @@ X_test_scaled = scaler.transform(X_test_d)
 
 print(X_train_scaled.shape)
 print(X_test_scaled.shape)
+
+#Implementing the model
+models = get_models()
+
+for name, model in models.items():
+
+    # Train model
+    model.fit(X_train_scaled, y_train)
+
+    # Generate prediction
+    y_pred = model.predict(X_test_scaled)
+
+    # Evaluate accuracy
+    accuracy = accuracy_score(y_test, y_pred)
+
+    print(f"{name} Accuracy: {accuracy:.2%}")
