@@ -18,7 +18,17 @@ def generate_dataset(data_seed=42, noise_seed=43):
         random_state=data_seed
     )
 
-    return X, y
+    rng = np.random.default_rng(noise_seed)
+
+    noise = rng.normal(
+        loc=0,
+        scale=1,
+        size=(2000, 995)
+    )
+
+    X_full = np.hstack((X, noise))
+
+    return X_full, y
 
 
 if __name__ == "__main__":
