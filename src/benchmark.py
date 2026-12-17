@@ -3,46 +3,67 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from models import get_models
 from sklearn.metrics import accuracy_score
+from time import perf_counter
 
+trials = 5
 
-X_full, y = generate_dataset()
+for trial in range(trials):
 
-#Train-test split
-X_train, X_test, y_train, y_test = train_test_split(
-    X_full,
-    y,
-    test_size=0.2,
-    random_state=44,
-    stratify=y
-)
+    data_seed = 42 + 4 * trial
+    noise_seed = data_seed + 1
+    split_seed = data_seed + 2
+    model_seed = data_seed + 3
 
-#Dimensionality selection
-d = 5
+    X_full, y = generate_dataset(data_seed, noise_seed)
 
-X_train_d = X_train[:, :d]
-X_test_d = X_test[:, :d]
+    #Train-test split
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_full,
+        y,
+        test_size=0.2,
+        random_state=split_seed,
+        stratify=y
+    )
 
-#Feature standardisation
-scaler = StandardScaler()
+    #Dimensionality selection
+    dimensions = [5, 10, 20, 50, 100, 200, 500, 1000]
 
-X_train_scaled = scaler.fit_transform(X_train_d)
-X_test_scaled = scaler.transform(X_test_d)
+    for d in dimensions:
 
-print(X_train_scaled.shape)
-print(X_test_scaled.shape)
+        X_train_d = X_train[:, :d]
+        X_test_d = X_test[:, :d]
 
-#Implementing the model
-models = get_models()
+        #Feature standardisation
+        scaler = StandardScaler()
 
-for name, model in models.items():
+        X_train_scaled = scaler.fit_transform(X_train_d)
+        X_test_scaled = scaler.transform(X_test_d)
 
-    # Train model
-    model.fit(X_train_scaled, y_train)
+        print(X_train_scaled.shape)
+        print(X_test_scaled.shape)
 
-    # Generate prediction
-    y_pred = model.predict(X_test_scaled)
+        #Implementing the model
+        models = get_models(model_seed)
 
-    # Evaluate accuracy
-    accuracy = accuracy_score(y_test, y_pred)
+        for name, model in models.items():
 
-    print(f"{name} Accuracy: {accuracy:.2%}")
+            # Train model
+            start = perf_counter()
+            model.fit(X_train_scaled, y_train)
+            fit_ms = (perf_counter() - start) * 1000
+
+            # Generate prediction
+            start = perf_counter()
+            y_pred = model.predict(X_test_scaled)
+            predict_ms = (perf_counter() - start) * 1000
+
+            # Evaluate accuracy
+            accuracy = accuracy_score(y_test, y_pred)
+
+            print(
+            f"Trial: {trial + 1} | "
+            f"Features: {d} | "
+            f"{name} | Accuracy: {accuracy:.2%} | "
+            f"Fit: {fit_ms:.2f} ms | "
+            f"Predict: {predict_ms:.2f} ms"
+        )
