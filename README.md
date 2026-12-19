@@ -12,7 +12,9 @@ information affects classification performance.
 
 ## Technical Report
 
-[When More Features Hurt: A Comparative Study of Classifier Robustness under Increasing Dimensionality](report/When_More_Features_Hurt_Final.pdf)
+## Technical Report
+
+[Download the full technical report (PDF)](report/When_More_Features_Hurt_Final.pdf?raw=true)
 
 ## Experimental Setup
 
