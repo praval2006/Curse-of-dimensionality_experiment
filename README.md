@@ -10,6 +10,10 @@ This experiment investigates whether increasing the number
 of features without introducing additional predictive
 information affects classification performance.
 
+## Technical Report
+
+[When More Features Hurt: A Comparative Study of Classifier Robustness under Increasing Dimensionality](report/When_More_Features_Hurt_Final.pdf)
+
 ## Experimental Setup
 
 - 2,000 synthetic observations
